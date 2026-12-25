@@ -249,6 +249,15 @@ client.interceptors.response.use(
       rawStr.includes('expired')
 
     if (!isTokenExpired || !originalRequest || originalRequest._retry) {
+      // A 401 after we already refreshed the token and retried once means the fresh
+      // token itself was rejected — e.g. the user's org/merchant was disabled mid-session,
+      // not a stale/expired token. Force logout instead of silently failing the request.
+      if (status === 401 && originalRequest?._retry) {
+        clearAuthData()
+        if (typeof window !== 'undefined') window.location.href = '/login'
+        return Promise.reject(new Error('Session expired'))
+      }
+
       const apiMessage = buildApiErrorMessage(errorData)
       if (apiMessage) {
         return Promise.reject(new AxiosError(apiMessage, String(status ?? ''), originalRequest, error.request, errorResponse))
