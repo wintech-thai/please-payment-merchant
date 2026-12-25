@@ -16,6 +16,11 @@ function getOrgId() {
 
 export const userApi = {
   // ── Users ─────────────────────────────────────────────────────────────────
+  getUserAllowedOrganizations: () => {
+    const orgId = getOrgId()
+    return client.get(`/api/OnlyUser/org/${orgId}/action/GetUserAllowedOrganization/PLEASE-PAYMENT`)
+  },
+
   getUsers: (payload: GetUsersPayload = {}) => {
     const orgId = getOrgId()
     return client.post<{ users: UserItem[] }>(`/api/OrganizationUser/org/${orgId}/action/GetUsers`, payload)

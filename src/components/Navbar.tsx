@@ -13,6 +13,7 @@ import ChangePasswordModal from '@/components/ChangePasswordModal'
 import { AppVersionDisplay } from '@/components/AppVersionDisplay'
 import { TimezoneIndicator } from '@/components/TimezoneIndicator'
 import { useBrand } from '@/context/BrandContext'
+import { userApi } from '@/lib/api/user.api'
 
 interface MerchantOption {
   orgId: string
@@ -72,6 +73,19 @@ export default function Navbar() {
       const stored = localStorage.getItem('merchants')
       if (stored) setMerchants(JSON.parse(stored))
     } catch { }
+
+    //Refresh จาก API ด้วย (เหมือน Please Access) ไม่งั้น org ที่ถูก disable ไปแล้วจะยังค้างอยู่ใน dropdown จนกว่าจะ logout/login ใหม่
+    userApi.getUserAllowedOrganizations().then(res => {
+      const list = Array.isArray(res.data) ? res.data : ((res.data as any)?.data ?? [])
+      const fresh: MerchantOption[] = list.map((o: any) => ({
+        orgId: o.orgCustomId ?? o.orgId ?? '',
+        orgName: o.orgName ?? o.orgCustomId ?? o.orgId ?? '',
+      })).filter((o: MerchantOption) => o.orgId)
+      if (fresh.length > 0) {
+        setMerchants(fresh)
+        localStorage.setItem('merchants', JSON.stringify(fresh))
+      }
+    }).catch(() => { })
   }, [])
 
   useEffect(() => {
