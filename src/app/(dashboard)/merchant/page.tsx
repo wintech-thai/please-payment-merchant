@@ -86,6 +86,7 @@ interface MerchantData {
   currentPayinDailyTxCount?: number | null
   status?: string
   discardCent?: boolean | null
+  bankAccountSelectionPolicy?: string | null
   payInBankCustodyType?: string | null
   payInFeeWalletSource?: string | null
   payOutFeeWalletSource?: string | null
@@ -411,6 +412,7 @@ export default function MerchantInfoPage() {
   const payinExpireMinute = data?.payinExpireMinute ?? null
   const payoutPartialCountLimitP2P = data?.payoutPartialCountLimitP2P ?? null
   const payoutSelectionTypeP2P = data?.payoutSelectionTypeP2P || 'AllowAll'
+  const bankAccountSelectionPolicy = data?.bankAccountSelectionPolicy || ''
 
   const tabs: { key: Tab; label: string; icon: React.ReactNode; activeClass: string; iconClass: string }[] = [
     { key: 'info',     label: mi.tabInfo,     icon: <Store      className="w-4 h-4" />, activeClass: 'bg-emerald-500 text-white shadow-md shadow-emerald-200', iconClass: 'text-emerald-500' },
@@ -594,6 +596,16 @@ export default function MerchantInfoPage() {
                   <ReadonlyField
                     label={mi.fieldPayInFeeWalletSource}
                     value={payInFeeWalletSource === 'PointWallet' ? mi.feeWalletSourcePointWallet : mi.feeWalletSourceMerchantWallet}
+                    icon={<Zap className="w-3 h-3" />}
+                  />
+                  <ReadonlyField
+                    label={mi.fieldBankAccountSelectionPolicy}
+                    value={
+                      bankAccountSelectionPolicy === 'DailyBalance' ? mi.bankAccountSelectionPolicyDailyBalance
+                        : bankAccountSelectionPolicy === 'DailyCount' ? mi.bankAccountSelectionPolicyDailyCount
+                        : bankAccountSelectionPolicy === 'LastTimePayIn' ? mi.bankAccountSelectionPolicyLastTimePayIn
+                        : mi.bankAccountSelectionPolicyNotSet
+                    }
                     icon={<Zap className="w-3 h-3" />}
                   />
                   <ReadonlyField
