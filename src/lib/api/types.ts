@@ -286,6 +286,9 @@ export interface BankAccountItem {
   payoutMinAmount?: number | null
   payoutMaxAmount?: number | null
   dailyQuota?: number | null
+  currentDailyPayinAmount?: number | null
+  currentDailyPayinCount?: number | null
+  currentDailyLastPayinEpoch?: number | null
   status?: string | null
   createdDate?: string | null
   merchantLinkCount?: number | null
