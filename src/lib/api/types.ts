@@ -790,6 +790,7 @@ export interface PayInSlipItem {
   fromBankCode?: string | null
   fromBankAccountNo?: string | null
   fromBankAccountName?: string | null
+  payerName?: string | null
   rejectReason?: string | null
   paymentTransactionId?: string | null
   processingMessages?: string | null

@@ -19,6 +19,7 @@ interface MerchantOption {
   orgId: string
   orgName: string
   merchantCode?: string
+  custodyType?: string | null
 }
 
 const LANGUAGES: { code: Lang; flag: string; label: string }[] = [
@@ -80,6 +81,7 @@ export default function Navbar() {
       const fresh: MerchantOption[] = list.map((o: any) => ({
         orgId: o.orgCustomId ?? o.orgId ?? '',
         orgName: o.orgName ?? o.orgCustomId ?? o.orgId ?? '',
+        custodyType: o.custodyType ?? null,
       })).filter((o: MerchantOption) => o.orgId)
       if (fresh.length > 0) {
         setMerchants(fresh)
@@ -174,11 +176,17 @@ export default function Navbar() {
                   <p className="px-4 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Switch Merchant</p>
                   {merchants.map(m => (
                     <button key={m.orgId} onClick={() => handleSwitchMerchant(m.orgId)}
-                      className={clsx('w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center justify-between',
+                      className={clsx('w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center justify-between gap-2',
                         m.orgId === currentOrgId ? 'text-primary-700 font-semibold bg-primary-50' : 'text-gray-700 hover:bg-gray-50')}>
-                      <span>{m.merchantCode || m.orgName}</span>
+                      <span className="flex items-center gap-1.5 min-w-0">
+                        <span className="truncate">{m.merchantCode || m.orgName}</span>
+                        <span className={clsx('flex-shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide',
+                          m.custodyType === 'MerchantOwn' ? 'bg-purple-100 text-purple-700' : 'bg-sky-100 text-sky-700')}>
+                          {m.custodyType === 'MerchantOwn' ? 'Merchant' : 'Platform'}
+                        </span>
+                      </span>
                       {m.orgId === currentOrgId && (
-                        <svg className="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <svg className="w-4 h-4 text-primary-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                       )}
