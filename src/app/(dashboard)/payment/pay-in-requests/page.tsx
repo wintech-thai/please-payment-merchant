@@ -967,6 +967,12 @@ export default function PayInRequestsPage() {
                     <p className="text-base font-bold text-amber-300 tabular-nums">{Number(slipViewerTarget.generatedAmount).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                   </div>
                 )}
+                {slipViewerTarget.payerName && (
+                  <div className="mt-3 bg-white/10 rounded-xl px-3 py-3">
+                    <p className="text-[9px] text-white/50 uppercase tracking-widest mb-1">{tr.slipPayerName ?? 'Payer'}</p>
+                    <p className="text-sm text-white font-medium leading-snug">{slipViewerTarget.payerName}</p>
+                  </div>
+                )}
                 <div className="mt-auto flex flex-col gap-3 pt-3">
                   {(slipViewerSlips[slipViewerIdx]?.first4 || slipViewerSlips[slipViewerIdx]?.last4) && (
                     <div className="bg-white/10 rounded-xl px-3 py-3">
